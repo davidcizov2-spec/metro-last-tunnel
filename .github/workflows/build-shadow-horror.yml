@@ -1,0 +1,42 @@
+name: Build Shadow Horror JAR
+
+on:
+  push:
+    branches:
+      - shadow-horror-mod
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Extract mod source
+        run: unzip -q ShadowHorrorMod-source.zip -d .
+
+      - name: Build mod
+        run: gradle -p ShadowHorrorMod build --no-daemon
+
+      - name: Upload built JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shadow-Horror-1.20.1-Forge-JAR
+          path: ShadowHorrorMod/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30
