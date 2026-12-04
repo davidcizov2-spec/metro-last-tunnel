@@ -1,16 +1,9 @@
 # Shadow Horror — Minecraft 1.20.1 Forge
 
-The mod source archive is stored in `ShadowHorrorMod-source.zip`.
+Source files are in `ShadowHorrorMod/`.
 
-## Automatic build
+The `shadow-horror-mod` branch has a GitHub Actions workflow that compiles the mod with Java 17 and Forge 47.4.10 on every push.
 
-GitHub Actions builds the mod on every push to the `shadow-horror-mod` branch.
+After a successful run, open the **Actions** tab, select **Build Shadow Horror JAR**, open the latest run, and download **Shadow-Horror-1.20.1-Forge-JAR**.
 
-1. Open the **Actions** tab.
-2. Select **Build Shadow Horror JAR**.
-3. Open the latest successful run.
-4. Download the artifact named **Shadow-Horror-1.20.1-Forge-JAR**.
-
-Target: Minecraft 1.20.1, Forge 47.4.10, Java 17.
-
-The JAR is a build artifact and is not included until the workflow completes successfully.
+The main branch is not changed by this mod branch.
