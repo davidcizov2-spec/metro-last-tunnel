@@ -26,7 +26,7 @@ public final class ClientHorrorEvents {
         ).isEmpty();
 
         if (nearby && player.tickCount % 100 == 0) {
-            player.playSound(SoundEvents.AMBIENT_CAVE, 0.75F, 0.65F);
+            player.playSound(SoundEvents.AMBIENT_CAVE.value(), 0.75F, 0.65F);
         }
     }
 
